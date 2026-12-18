@@ -76,6 +76,8 @@ footer{font-size:13px;color:var(--muted);text-align:center;margin-top:22px}
   <button class="big" id="go-p2" type="button">Part 2 — Nói theo thẻ chủ đề<small>Chọn 1 trong 4 thẻ, chuẩn bị 60 giây, nói tối đa 2 phút</small></button>
   <button class="big" id="go-p3" type="button">Part 3 — Câu hỏi mở rộng<small>Câu hỏi ngẫu nhiên, mỗi lần bấm là một câu khác · ghi âm tối đa 2 phút</small></button>
   <div class="notice">Khi ghi âm, trình duyệt sẽ hỏi quyền dùng micro — em bấm <b>Cho phép / Allow</b>. Hãy mở link này trực tiếp trong Chrome hoặc Safari, không mở trong khung của ứng dụng khác.</div>
+  <p class="muted" style="margin-top:14px">Điện thoại này đã được mở khóa, lần sau mở link là vào luyện luôn, không cần nhập mật khẩu nữa.</p>
+  <div class="row"><button id="lock-again" type="button">🔒 Khóa lại (lần sau phải nhập mật khẩu)</button></div>
 </section>
 
 <!-- Part 1 -->
@@ -165,7 +167,7 @@ function tryUnlock() {
   if (!input) { err.hidden = false; return; }
   sha256Hex(input).then(function (hex) {
     if (PW_HASHES.indexOf(hex) !== -1) {
-      try { sessionStorage.setItem('spk_practice_unlocked', '1'); } catch (e) {}
+      try { localStorage.setItem('spk_practice_unlocked', '1'); } catch (e) {}
       err.hidden = true;
       show('screen-home');
     } else {
@@ -437,9 +439,15 @@ document.getElementById('p2-back').addEventListener('click', function () {
   show('screen-p2list');
 });
 
+document.getElementById('lock-again').addEventListener('click', function () {
+  try { localStorage.removeItem('spk_practice_unlocked'); } catch (e) {}
+  document.getElementById('pw').value = '';
+  show('screen-lock');
+});
+
 /* ---------- Khởi động ---------- */
 var unlocked = false;
-try { unlocked = sessionStorage.getItem('spk_practice_unlocked') === '1'; } catch (e) {}
+try { unlocked = localStorage.getItem('spk_practice_unlocked') === '1'; } catch (e) {}
 show(unlocked ? 'screen-home' : 'screen-lock');
 </script>
 </body>
